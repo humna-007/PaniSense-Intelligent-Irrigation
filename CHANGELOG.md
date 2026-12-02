@@ -2,6 +2,10 @@
 
 All notable changes to **PaniSense** will be documented in this file.
 
+## [0.3.0] - 2026-12-02
+### Added
+- Feed-Forward Neural Network (`MLPRegressor` with train-fitted `StandardScaler` and validation selection) in `src/train_fnn.py`, saving metrics to `outputs/metrics/fnn_results.csv`.
+
 ## [0.2.0] - 2026-12-02
 ### Added
 - Locked chronological split configuration (`SETTING_A_SPLITS`, `SETTING_B_SPLITS`), lookback window, forecast horizons (`1h`, `6h`, `24h`, `48h`), and depth groupings (`30cm`, `60cm`) in `src/config.py`.
