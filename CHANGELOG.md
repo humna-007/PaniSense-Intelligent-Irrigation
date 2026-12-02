@@ -2,6 +2,12 @@
 
 All notable changes to **PaniSense** will be documented in this file.
 
+## [0.2.0] - 2026-12-02
+### Added
+- Locked chronological split configuration (`SETTING_A_SPLITS`, `SETTING_B_SPLITS`), lookback window, forecast horizons (`1h`, `6h`, `24h`, `48h`), and depth groupings (`30cm`, `60cm`) in `src/config.py`.
+- Causal, gap-aware feature & sample builder (`src/features.py`) preventing future leakage and cross-gap windows.
+- Baseline evaluation pipeline (`src/baselines.py`) implementing Persistence and Random Forest across Setting A and Setting B, saving metrics to `outputs/metrics/baselines_results.csv`.
+
 ## [0.1.0] - 2026-12-02
 ### Added
 - Initial project directory layout (`src/`, `notebooks/`, `data/`, `outputs/`), `.gitignore`, and `requirements.txt`.
