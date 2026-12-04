@@ -2,6 +2,11 @@
 
 All notable changes to **PaniSense** will be documented in this file.
 
+## [0.4.0] - 2026-12-04
+### Added
+- LSTM sequence forecasting experiments (`02_lstm_experiments.ipynb`) using causal 24-hour (96-step) windows across `1h`, `6h`, `24h`, and `48h` horizons for `30cm` and `60cm` ports under Setting A and Setting B.
+- Saved LSTM test and validation metrics to `outputs/metrics/lstm_results.csv`.
+
 ## [0.3.0] - 2026-12-02
 ### Added
 - Feed-Forward Neural Network (`MLPRegressor` with train-fitted `StandardScaler` and validation selection) in `src/train_fnn.py`, saving metrics to `outputs/metrics/fnn_results.csv`.
