@@ -1,7 +1,4 @@
-numpy
-pandas
-openpyxl
-scikit-learn
+-r requirements-web.txt
 matplotlib
 seaborn
 jupyter

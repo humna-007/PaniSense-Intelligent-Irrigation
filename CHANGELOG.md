@@ -2,9 +2,16 @@
 
 All notable changes to **PaniSense** will be documented in this file.
 
+## [0.5.0] - 2026-12-26
+### Added
+- Flask web application (`src/app.py`, `src/forecast.py`, `web/`) and data restoration script, developed with AI assistance.
+- Experimental dry-soil warning based on training-period percentiles.
+- Input ablation and unseen-sensor experiments (`src/experiments.py`).
+- Application tests (`tests/test_app.py`).
+
 ## [0.4.0] - 2026-12-04
 ### Added
-- LSTM sequence forecasting experiments (`02_lstm_experiments.ipynb`) using causal 24-hour (96-step) windows across `1h`, `6h`, `24h`, and `48h` horizons for `30cm` and `60cm` ports under Setting A and Setting B.
+- LSTM sequence forecasting experiments (`lstm_experiments.ipynb`) using causal 24-hour (96-step) windows across `1h`, `6h`, `24h`, and `48h` horizons for `30cm` and `60cm` ports under Setting A and Setting B.
 - Saved LSTM test and validation metrics to `outputs/metrics/lstm_results.csv`.
 
 ## [0.3.0] - 2026-12-02

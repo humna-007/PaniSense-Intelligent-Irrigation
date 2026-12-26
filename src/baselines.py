@@ -12,7 +12,7 @@ from config import (
     SETTING_A_SPLITS,
     SETTING_B_SPLITS,
 )
-from features import build_tabular_samples
+from features import build_tabular_samples, persistence
 
 
 def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, float]:
@@ -29,13 +29,14 @@ def port_to_depth(port: str) -> str:
     return "unknown"
 
 
-def run_setting(df: pd.DataFrame, setting_name: str, include_irrigation: bool, splits: dict[str, str]) -> pd.DataFrame:
+def run_setting(df: pd.DataFrame, setting_name: str, include_irrigation: bool, splits: dict[str, str],
+                *, ports=ALL_PORTS, on_fit=None) -> pd.DataFrame:
     rows = []
     train_end = pd.Timestamp(splits["train_end"])
     val_end = pd.Timestamp(splits["val_end"])
 
     for horizon_label, h_steps in HORIZON_STEPS.items():
-        for port in ALL_PORTS:
+        for port in ports:
             samples = build_tabular_samples(
                 df,
                 port=port,
@@ -66,7 +67,7 @@ def run_setting(df: pd.DataFrame, setting_name: str, include_irrigation: bool, s
             # 1. Persistence baseline: y_hat(t+h) = y(t)
             for split_name, split_data in [("val", val_df), ("test", test_df)]:
                 if len(split_data) > 0:
-                    m = compute_metrics(split_data["target"].values, split_data["y_t"].values)
+                    m = compute_metrics(split_data["target"].values, persistence(split_data["y_t"].values))
                     rows.append({
                         "setting": setting_name,
                         "model": "Persistence",
@@ -88,6 +89,8 @@ def run_setting(df: pd.DataFrame, setting_name: str, include_irrigation: bool, s
                 n_jobs=-1,
             )
             rf.fit(X_train, y_train)
+            if on_fit is not None:
+                on_fit(port, horizon_label, rf)
 
             for split_name, X_s, y_s in [("val", X_val, y_val), ("test", X_test, y_test)]:
                 if len(y_s) > 0:

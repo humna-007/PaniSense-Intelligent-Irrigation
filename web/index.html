@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#315C46" />
+    <title>PaniSense · Irrigation intelligence</title>
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="preload" href="/assets/fonts/jakarta.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#overview"
+          ><img src="/assets/mark.svg" alt="" width="36" height="41" />PaniSense</a
+        >
+        <nav id="navigation" aria-label="Main">
+          <a href="#overview">Overview</a><a href="#dashboard">Dashboard</a>
+          <a href="#forecast">Forecast</a><a href="#irrigation">Irrigation</a>
+          <a href="#analytics">Analytics</a>
+        </nav>
+        <button class="outline" id="guide"><span data-icon="book"></span>Field guide</button>
+        <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+          <span data-icon="menu"></span>
+        </button>
+      </div>
+    </header>
+    <main id="app"><p class="wrap busy" role="status">Loading field data…</p></main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#overview"><img src="/assets/mark.svg" alt="" width="24" />PaniSense</a>
+        <a href="https://zenodo.org/records/20665025" target="_blank" rel="noopener"
+          >Gallipoli dataset ↗</a
+        >
+      </div>
+    </footer>
+    <dialog aria-labelledby="guide-title">
+      <div class="row">
+        <h2 id="guide-title">Field guide</h2>
+        <form method="dialog"><button aria-label="Close" class="outline">✕</button></form>
+      </div>
+      <h3>Reading the field</h3>
+      <p>
+        Gallipoli, Italy is a historical field study. Soil water content is shown as a percentage of soil
+        volume. Ports 1, 3 and 5 sit at 30 cm. Ports 2, 4 and 6 sit at 60 cm.
+      </p>
+      <h3>Running a forecast</h3>
+      <p>
+        Choose a port and a recorded time, or import a 24-hour CSV. Setting A uses moisture and rain.
+        Setting B also uses irrigation flow. The first run for each combination trains four models locally
+        and can take several minutes. Persistence runs immediately.
+      </p>
+      <h3>Understanding the models</h3>
+      <p>
+        Persistence repeats the latest value. Random Forest combines decision trees. FNN uses a
+        feed-forward neural network. Both use lagged values, rolling sums and time of day. LSTM learns
+        from the sequence of readings.
+      </p>
+      <h3>Comparing results</h3>
+      <p>
+        Forecasts are separate estimates at four horizons. Any observed values alongside them were
+        recorded later. Analytics shows the original experiment scores. Local retraining may give
+        different results.
+      </p>
+      <p>There is no crop-specific watering threshold in this study. Forecasts are for research use.</p>
+    </dialog>
+  </body>
+</html>

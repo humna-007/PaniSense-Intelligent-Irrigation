@@ -3,6 +3,11 @@ import pandas as pd
 from config import LOOKBACK_STEPS
 
 
+def persistence(current):
+    """Carry the observed soil water content forward at any horizon."""
+    return current
+
+
 def build_tabular_samples(
     df: pd.DataFrame,
     port: str,

@@ -6,3 +6,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .env
+.venv/
+data.zip
+outputs/models/
+.pytest_cache/

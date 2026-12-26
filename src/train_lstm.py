@@ -99,6 +99,7 @@ def run_lstm_setting(
     splits: dict[str, str],
     epochs: int = 15,
     batch_size: int = 128,
+    *, ports=ALL_PORTS, on_fit=None,
 ) -> pd.DataFrame:
     torch.manual_seed(42)
     np.random.seed(42)
@@ -109,7 +110,7 @@ def run_lstm_setting(
     val_end = pd.Timestamp(splits["val_end"])
 
     for horizon_label, h_steps in HORIZON_STEPS.items():
-        for port in ALL_PORTS:
+        for port in ports:
             X, y, ts = build_sequences(df, port=port, horizon_steps=h_steps, include_irrigation=include_irrigation)
             if len(y) == 0:
                 continue
@@ -146,6 +147,9 @@ def run_lstm_setting(
                     optimizer.step()
 
             model.eval()
+            if on_fit is not None:
+                on_fit(port, horizon_label, (model.cpu().state_dict(), scaler))
+                model.to(device)
             with torch.no_grad():
                 for split_name, mask in [("val", va_mask), ("test", te_mask)]:
                     if mask.sum() > 0:
